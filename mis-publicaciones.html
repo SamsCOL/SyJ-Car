@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Administra tus vehículos publicados.">
+  <title>Mis publicaciones | SyJ Car</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+  <header class="cabecera">
+    <div class="contenedor cabecera-int">
+      <a class="logo" href="index.html"><img src="img/logo.svg" alt="" width="36" height="36">SyJ Car</a>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir o cerrar el menú">&#9776;</button>
+      <nav id="menu-principal" aria-label="Menú principal">
+        <ul>
+          <li><span class="saludo" id="saludo-usuario" hidden></span></li>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="publicar.html">Publicar</a></li>
+          <li><a href="mis-publicaciones.html">Mis publicaciones</a></li>
+          <li><a href="mensajes.html">Mensajes <span class="insignia-nav" data-no-leidos hidden></span></a></li>
+          <li><a href="favoritos.html">Favoritos</a></li>
+          <li data-solo-sesion hidden><a href="perfil.html">Perfil</a></li>
+          <li data-solo-admin hidden><a href="admin.html">Administración</a></li>
+          <li><a href="login.html" id="enlace-sesion">Entrar</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <div class="contenedor">
+      <div class="barra-resultados">
+        <div>
+          <h1>Mis publicaciones</h1>
+          <p class="nota" id="resumen-mias" style="font-weight:400"></p>
+        </div>
+        <a class="boton" href="publicar.html">+ Publicar vehículo</a>
+      </div>
+      <p id="aviso-mias" role="status" hidden></p>
+      <section class="lista-mias" id="lista-mias" aria-label="Mis vehículos"></section>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie-int">
+      <div>
+        <p><strong>SyJ Car</strong> — plataforma de clasificados de vehículos. No es una compraventa: la plataforma no interviene en la negociación ni en el pago.</p>
+        <p>Proyecto de Samuel Alexander García Sandoval (1152371) y Juan Camilo Guarín Solano (1152393) · 2026</p>
+      </div>
+      <div>
+        <p><a href="registro.html">Crear cuenta</a> · <a href="admin.html">Administración</a></p>
+        <p><button type="button" class="enlace" id="restablecer-datos">Restablecer datos de ejemplo</button></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/almacen.js"></script>
+  <script src="js/validaciones.js"></script>
+  <script src="js/ubicacion.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/vehiculos.js"></script>
+  <script src="js/mensajes.js"></script>
+  <script>
+    // Inicialización de la página
+    document.addEventListener('DOMContentLoaded', () => Vehiculos.iniciarMisPublicaciones());
+  </script>
+</body>
+</html>

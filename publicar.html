@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Publica tu vehículo en SyJ Car.">
+  <title>Publicar vehículo | SyJ Car</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+  <header class="cabecera">
+    <div class="contenedor cabecera-int">
+      <a class="logo" href="index.html"><img src="img/logo.svg" alt="" width="36" height="36">SyJ Car</a>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir o cerrar el menú">&#9776;</button>
+      <nav id="menu-principal" aria-label="Menú principal">
+        <ul>
+          <li><span class="saludo" id="saludo-usuario" hidden></span></li>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="publicar.html">Publicar</a></li>
+          <li><a href="mis-publicaciones.html">Mis publicaciones</a></li>
+          <li><a href="mensajes.html">Mensajes <span class="insignia-nav" data-no-leidos hidden></span></a></li>
+          <li><a href="favoritos.html">Favoritos</a></li>
+          <li data-solo-sesion hidden><a href="perfil.html">Perfil</a></li>
+          <li data-solo-admin hidden><a href="admin.html">Administración</a></li>
+          <li><a href="login.html" id="enlace-sesion">Entrar</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <div class="contenedor" id="publicar">
+      <section class="tarjeta-form" aria-labelledby="titulo-publicar">
+        <h1 id="titulo-publicar">Publicar vehículo</h1>
+        <p class="nota">Completa los datos y agrega entre 1 y 10 fotos. Los campos con <span class="req">*</span> son obligatorios.</p>
+        <p id="aviso-publicar" role="status" hidden></p>
+
+        <form id="form-publicar" novalidate>
+          <fieldset class="grupo">
+            <legend>1. ¿Qué vehículo es?</legend>
+            <div class="form-rejilla">
+              <div class="campo">
+                <label for="categoria">Categoría <span class="req" aria-hidden="true">*</span></label>
+                <select id="categoria" name="categoria" required></select>
+              </div>
+              <div class="campo" id="campo-tipo" hidden>
+                <label for="tipo">Tipo de carrocería <span class="req" aria-hidden="true">*</span></label>
+                <select id="tipo" name="tipo"></select>
+              </div>
+              <div class="campo">
+                <label for="marca">Marca <span class="req" aria-hidden="true">*</span></label>
+                <select id="marca" name="marca" required disabled></select>
+              </div>
+              <div class="campo">
+                <label for="modelo">Modelo <span class="req" aria-hidden="true">*</span></label>
+                <select id="modelo" name="modelo" required disabled></select>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="grupo">
+            <legend>2. Ficha técnica</legend>
+            <div class="form-rejilla">
+              <div class="campo">
+                <label for="anio">Año <span class="req" aria-hidden="true">*</span></label>
+                <input type="number" id="anio" name="anio" required min="1950" max="2027" step="1" inputmode="numeric" placeholder="2020">
+              </div>
+              <div class="campo">
+                <label for="cilindraje">Cilindraje (cc) <span class="req" aria-hidden="true">*</span></label>
+                <input type="number" id="cilindraje" name="cilindraje" required min="1" max="20000" step="1" inputmode="numeric" placeholder="1600">
+              </div>
+              <div class="campo">
+                <label for="placa">Placa <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="placa" name="placa" required maxlength="6" autocomplete="off" placeholder="ABC123" style="text-transform:uppercase">
+                <span class="ayuda" id="ayuda-placa">Formato: ABC123</span>
+                <span class="ayuda">Al público solo se muestra parcialmente (ABC-1**).</span>
+              </div>
+              <div class="campo">
+                <label for="precio">Precio (COP) <span class="req" aria-hidden="true">*</span></label>
+                <input type="number" id="precio" name="precio" required min="1" max="99999999999999" step="1" inputmode="numeric" placeholder="38500000">
+              </div>
+              <div class="campo">
+                <label for="kilometraje">Kilometraje <span class="req" aria-hidden="true">*</span></label>
+                <input type="number" id="kilometraje" name="kilometraje" required min="0" max="2000000" step="1" inputmode="numeric" value="0">
+              </div>
+              <div class="campo">
+                <label for="color">Color</label>
+                <input type="text" id="color" name="color" maxlength="30" placeholder="Gris">
+              </div>
+              <div class="campo">
+                <label for="combustible">Combustible <span class="req" aria-hidden="true">*</span></label>
+                <select id="combustible" name="combustible" required>
+                  <option value="">Seleccione</option>
+                  <option>Gasolina</option><option>Diésel</option><option>Híbrido</option><option>Eléctrico</option><option>Gas</option>
+                </select>
+              </div>
+              <div class="campo" id="campo-transmision">
+                <label for="transmision">Transmisión <span class="req" aria-hidden="true">*</span></label>
+                <select id="transmision" name="transmision">
+                  <option value="">Seleccione</option>
+                  <option>Manual</option><option>Automática</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label for="condicion">Condición <span class="req" aria-hidden="true">*</span></label>
+                <select id="condicion" name="condicion" required>
+                  <option value="usado">Usado</option>
+                  <option value="nuevo">Nuevo</option>
+                </select>
+              </div>
+              <div class="campo completo">
+                <label for="descripcion">Descripción</label>
+                <textarea id="descripcion" name="descripcion" rows="4" maxlength="2000" placeholder="Estado, mantenimientos, extras, papeles…"></textarea>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="grupo">
+            <legend>3. ¿Dónde está el vehículo?</legend>
+            <div class="form-rejilla">
+              <div class="campo">
+                <label for="departamento">Departamento <span class="req" aria-hidden="true">*</span></label>
+                <select id="departamento" name="departamento" required></select>
+              </div>
+              <div class="campo">
+                <label for="municipio">Municipio <span class="req" aria-hidden="true">*</span></label>
+                <select id="municipio" name="municipio" required></select>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="grupo">
+            <legend>4. Fotos <span class="req" aria-hidden="true">*</span></legend>
+            <div class="zona-fotos" id="zona-fotos">
+              <div class="campo">
+                <label for="fotos">Agregar fotos (JPG, PNG o WebP, máx. 5 MB cada una)</label>
+                <input type="file" id="fotos" name="fotos" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="contador-fotos error-fotos">
+                <span class="ayuda"><span id="contador-fotos">0 de 10 fotos</span>. Usa ★ para elegir la foto principal y ◀ ▶ para ordenarlas.</span>
+                <p class="error-campo" id="error-fotos" aria-live="polite"></p>
+              </div>
+              <ul class="vista-previa" id="vista-previa" aria-label="Vista previa de las fotos"></ul>
+            </div>
+          </fieldset>
+
+          <div class="acciones">
+            <button type="submit" class="boton" id="boton-publicar">Publicar vehículo</button>
+            <button type="button" class="boton boton-secundario" id="guardar-borrador">Guardar como borrador</button>
+            <a class="boton boton-secundario" href="mis-publicaciones.html">Cancelar</a>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie-int">
+      <div>
+        <p><strong>SyJ Car</strong> — plataforma de clasificados de vehículos. No es una compraventa: la plataforma no interviene en la negociación ni en el pago.</p>
+        <p>Proyecto de Samuel Alexander García Sandoval (1152371) y Juan Camilo Guarín Solano (1152393) · 2026</p>
+      </div>
+      <div>
+        <p><a href="registro.html">Crear cuenta</a> · <a href="admin.html">Administración</a></p>
+        <p><button type="button" class="enlace" id="restablecer-datos">Restablecer datos de ejemplo</button></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/almacen.js"></script>
+  <script src="js/validaciones.js"></script>
+  <script src="js/ubicacion.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/vehiculos.js"></script>
+  <script src="js/mensajes.js"></script>
+  <script>
+    // Inicialización de la página
+    document.addEventListener('DOMContentLoaded', () => Vehiculos.iniciarPublicar());
+  </script>
+</body>
+</html>

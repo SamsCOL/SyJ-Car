@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Datos personales del usuario.">
+  <title>Mi perfil | SyJ Car</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+  <header class="cabecera">
+    <div class="contenedor cabecera-int">
+      <a class="logo" href="index.html"><img src="img/logo.svg" alt="" width="36" height="36">SyJ Car</a>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir o cerrar el menú">&#9776;</button>
+      <nav id="menu-principal" aria-label="Menú principal">
+        <ul>
+          <li><span class="saludo" id="saludo-usuario" hidden></span></li>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="publicar.html">Publicar</a></li>
+          <li><a href="mis-publicaciones.html">Mis publicaciones</a></li>
+          <li><a href="mensajes.html">Mensajes <span class="insignia-nav" data-no-leidos hidden></span></a></li>
+          <li><a href="favoritos.html">Favoritos</a></li>
+          <li data-solo-sesion hidden><a href="perfil.html">Perfil</a></li>
+          <li data-solo-admin hidden><a href="admin.html">Administración</a></li>
+          <li><a href="login.html" id="enlace-sesion">Entrar</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <div class="contenedor">
+      <section class="tarjeta-form form-angosto" aria-labelledby="titulo-perfil" style="max-width:760px">
+        <h1 id="titulo-perfil">Mi perfil</h1>
+        <p class="nota">Miembro desde <span id="perfil-registro"></span> · <span id="perfil-publicaciones"></span> publicaciones</p>
+        <p id="aviso-perfil" role="status" hidden></p>
+
+        <form id="form-perfil" novalidate>
+          <div class="campo">
+            <label for="codigo">Código de usuario</label>
+            <input type="text" id="codigo" name="codigo" readonly aria-describedby="ayuda-codigo">
+            <span class="ayuda" id="ayuda-codigo">Asignado automáticamente al registrarte. No se puede modificar, aunque cambies de departamento.</span>
+          </div>
+
+          <fieldset class="grupo">
+            <legend>Datos personales</legend>
+            <div class="form-rejilla">
+              <div class="campo">
+                <label for="primerNombre">Primer nombre <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="primerNombre" name="primerNombre" required maxlength="40" autocomplete="given-name">
+              </div>
+              <div class="campo">
+                <label for="segundoNombre">Segundo nombre</label>
+                <input type="text" id="segundoNombre" name="segundoNombre" maxlength="40">
+              </div>
+              <div class="campo">
+                <label for="primerApellido">Primer apellido <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="primerApellido" name="primerApellido" required maxlength="40" autocomplete="family-name">
+              </div>
+              <div class="campo">
+                <label for="segundoApellido">Segundo apellido</label>
+                <input type="text" id="segundoApellido" name="segundoApellido" maxlength="40">
+              </div>
+              <div class="campo">
+                <label for="correo">Correo electrónico <span class="req" aria-hidden="true">*</span></label>
+                <input type="email" id="correo" name="correo" required maxlength="120" autocomplete="email">
+              </div>
+              <div class="campo">
+                <label for="telefono">Teléfono celular <span class="req" aria-hidden="true">*</span></label>
+                <input type="tel" id="telefono" name="telefono" required maxlength="10" pattern="3[0-9]{9}" inputmode="numeric">
+              </div>
+              <div class="campo">
+                <label for="departamento">Departamento <span class="req" aria-hidden="true">*</span></label>
+                <select id="departamento" name="departamento" required></select>
+              </div>
+              <div class="campo">
+                <label for="municipio">Municipio <span class="req" aria-hidden="true">*</span></label>
+                <select id="municipio" name="municipio" required></select>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="grupo">
+            <legend>Cambiar contraseña (opcional)</legend>
+            <div class="form-rejilla">
+              <div class="campo">
+                <label for="contrasenaActual">Contraseña actual</label>
+                <input type="password" id="contrasenaActual" name="contrasenaActual" autocomplete="current-password">
+              </div>
+              <div class="campo">
+                <label for="nuevaContrasena">Nueva contraseña</label>
+                <input type="password" id="nuevaContrasena" name="nuevaContrasena" minlength="8" autocomplete="new-password">
+                <span class="ayuda">Mínimo 8 caracteres, con letras y números.</span>
+              </div>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="boton">Guardar cambios</button>
+        </form>
+
+        <fieldset class="grupo zona-peligro" style="margin-top:2rem">
+          <legend>Eliminar cuenta</legend>
+          <p class="nota">Tu cuenta quedará en estado «eliminado» (borrado lógico) y tus publicaciones dejarán de mostrarse.</p>
+          <button type="button" class="boton boton-peligro" id="eliminar-cuenta">Eliminar mi cuenta</button>
+        </fieldset>
+      </section>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie-int">
+      <div>
+        <p><strong>SyJ Car</strong> — plataforma de clasificados de vehículos. No es una compraventa: la plataforma no interviene en la negociación ni en el pago.</p>
+        <p>Proyecto de Samuel Alexander García Sandoval (1152371) y Juan Camilo Guarín Solano (1152393) · 2026</p>
+      </div>
+      <div>
+        <p><a href="registro.html">Crear cuenta</a> · <a href="admin.html">Administración</a></p>
+        <p><button type="button" class="enlace" id="restablecer-datos">Restablecer datos de ejemplo</button></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/almacen.js"></script>
+  <script src="js/validaciones.js"></script>
+  <script src="js/ubicacion.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/vehiculos.js"></script>
+  <script src="js/mensajes.js"></script>
+  <script>
+    // Inicialización de la página
+    document.addEventListener('DOMContentLoaded', () => Auth.iniciarPerfil());
+  </script>
+</body>
+</html>

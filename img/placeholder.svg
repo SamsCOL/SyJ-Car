@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-label="Foto no disponible">
+  <rect width="900" height="600" fill="#dde3ea"/>
+  <g fill="#9aa5b1" transform="translate(270 190)">
+    <path d="M10 150l40-110c10-26 26-40 60-40h140c34 0 50 14 60 40l40 110v70a14 14 0 0 1-14 14h-36a14 14 0 0 1-14-14v-18H74v18a14 14 0 0 1-14 14H24a14 14 0 0 1-14-14z"/>
+    <path d="M70 120l28-74c4-10 10-16 22-16h120c12 0 18 6 22 16l28 74z" fill="#dde3ea"/>
+    <circle cx="70" cy="160" r="22" fill="#dde3ea"/><circle cx="290" cy="160" r="22" fill="#dde3ea"/>
+  </g>
+  <text x="450" y="500" font-family="system-ui, sans-serif" font-size="34" fill="#52606d" text-anchor="middle">Foto no disponible</text>
+</svg>
