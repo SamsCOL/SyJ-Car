@@ -1,0 +1,11 @@
+================================================
+  PROYECTO: Plataforma web de publicación de vehículos
+  Base de datos + HTML + CSS + JavaScript
+================================================
+
+INTEGRANTES DEL GRUPO
+
+  1. Samuel Alexander García Sandoval - 1152371
+  2. Juan Camilo Guarín Solano        - 1152393
+
+================================================
